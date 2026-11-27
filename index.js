@@ -33,13 +33,13 @@ app.post('/signup', async (req, res) => {
         const { name, email, pass } = req.body
         const existingUser = await User.findOne({ email })
         if (existingUser) {
-            return res.json({ success: false, message: "Email already registered!" })
+            return res.status(400).json({ success: false, message: "Email already registered!" })
         }
         const newUser = new User({ name, email, pass })
         await newUser.save()
-        res.json({ success: true, message: "Account created successfully!" })
+        res.status(201).json({ success: true, message: "Account created successfully!" })
     } catch (error) {
-        res.json({ success: false, message: "Error creating account" })
+        res.status(500).json({ success: false, message: "Error creating account" })
     }
 })
 
@@ -48,12 +48,13 @@ app.post('/login', async (req, res) => {
         const { email, pass } = req.body
         const user = await User.findOne({ email, pass })
         if (user) {
-            res.json({ success: true, user })
+            const userData = { _id: user._id, name: user.name, email: user.email }
+            res.status(200).json({ success: true, user: userData })
         } else {
-            res.json({ success: false, message: "Invalid credentials" })
+            res.status(401).json({ success: false, message: "Invalid credentials" })
         }
     } catch (error) {
-        res.json({ success: false, message: "Server error" })
+        res.status(500).json({ success: false, message: "Server error" })
     }
 })
 
