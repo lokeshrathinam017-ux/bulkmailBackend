@@ -58,6 +58,10 @@ app.post('/login', async (req, res) => {
     }
 })
 
+app.get('/health', (req, res) => {
+    res.status(200).send('OK');
+});
+
 app.get('/senthistory', async (req, res) => {
     try {
         const history = await History.find()
