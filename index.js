@@ -39,6 +39,7 @@ app.post('/signup', async (req, res) => {
         await newUser.save()
         res.status(201).json({ success: true, message: "Account created successfully!" })
     } catch (error) {
+        console.log("Signup error:", error)
         res.status(500).json({ success: false, message: "Error creating account" })
     }
 })
@@ -54,6 +55,7 @@ app.post('/login', async (req, res) => {
             res.status(401).json({ success: false, message: "Invalid credentials" })
         }
     } catch (error) {
+        console.log("Login error:", error)
         res.status(500).json({ success: false, message: "Server error" })
     }
 })
