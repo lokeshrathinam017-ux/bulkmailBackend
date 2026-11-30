@@ -2,18 +2,25 @@ const express = require('express')
 const cors = require('cors')
 const mongoose = require('mongoose')
 const { google } = require('googleapis')
+require('dotenv').config()
 
 const app = express()
 app.use(cors())
 app.use(express.json())
 
-mongoose.connect("mongodb+srv://lokeshrathinam01_db_user:lNkwkyMr7t2QIglT@cluster0.bmqkrz5.mongodb.net/passkey?appName=Cluster0")
-.then(function(){
-    console.log("DB Success")
-})
-.catch(function(){
-    console.log("DB Failed")
-})
+const MONGODB_URI = process.env.MONGODB_URI || "mongodb+srv://lokeshrathinam01_db_user:Loki123lokesh@cluster0.bmqkrz5.mongodb.net/?compressors=zlib"
+
+function connectDB() {
+    mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 10000, socketTimeoutMS: 45000 })
+    .then(function(){
+        console.log("DB Success")
+    })
+    .catch(function(error){
+        console.log("DB Failed", error)
+        setTimeout(connectDB, 5000)
+    })
+}
+connectDB()
 
 const credential = mongoose.model("credential", {}, "bulkmail")
 const User = mongoose.model("User", {
