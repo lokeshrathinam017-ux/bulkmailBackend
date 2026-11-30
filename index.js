@@ -14,6 +14,10 @@ function connectDB() {
     mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 10000, socketTimeoutMS: 45000 })
     .then(function(){
         console.log("DB Success")
+        const PORT = process.env.PORT || 5000
+        app.listen(PORT, function(){
+            console.log("Server Started...")
+        })
     })
     .catch(function(error){
         console.log("DB Failed", error)
@@ -141,7 +145,3 @@ app.post('/sendemail', async (req, res) => {
     }
 })
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-    console.log("Server Started...")
-})
